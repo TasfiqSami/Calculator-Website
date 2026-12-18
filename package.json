@@ -1,9 +1,12 @@
 {
   "name": "calculator-website",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "A lightweight browser calculator with safe arithmetic parsing.",
+  "description": "Scientific calculator in vanilla HTML, CSS and JavaScript",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test test/calc.test.js"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
