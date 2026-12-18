@@ -4,44 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scientific Calculator</title>
-  <meta name="description" content="A scientific calculator with trig, logs, powers, factorials, memory and history. Runs entirely in your browser.">
+  <meta name="description" content="A handheld-style scientific calculator with trig, logs, powers, factorials, memory and history. Runs entirely in your browser.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app">
     <section class="calc" aria-label="Scientific calculator">
-      <header class="bar">
-        <h1>Scientific</h1>
-        <div class="bar-right">
-          <span id="mem" class="badge" title="Memory holds a value" hidden>M</span>
-          <button id="deg" class="chip" type="button" aria-pressed="true">DEG</button>
+      <div class="solar" aria-hidden="true"></div>
+
+      <div class="lcd-frame">
+        <div class="lcd">
+          <div class="lcd-flags" aria-hidden="true">
+            <span id="mem" class="flag" title="Memory holds a value" hidden>M</span>
+          </div>
+          <div id="last" class="last" aria-hidden="true"></div>
+          <input id="expr" class="expr" type="text" inputmode="text" autocomplete="off"
+                 autocapitalize="off" autocorrect="off" spellcheck="false"
+                 placeholder="0" aria-label="Expression" aria-describedby="preview">
+          <div id="preview" class="preview" role="status" aria-live="polite"></div>
         </div>
-      </header>
-
-      <div class="screen">
-        <div id="last" class="last" aria-hidden="true"></div>
-        <input id="expr" class="expr" type="text" inputmode="text" autocomplete="off"
-               autocapitalize="off" autocorrect="off" spellcheck="false"
-               placeholder="0" aria-label="Expression" aria-describedby="preview">
-        <div id="preview" class="preview" role="status" aria-live="polite"></div>
       </div>
 
-      <div id="mem-keys" class="pad mem-keys" aria-label="Memory"></div>
-
-      <div class="pads">
-        <div id="sci" class="pad sci" aria-label="Scientific functions"></div>
-        <div id="main" class="pad main" aria-label="Numbers and operators"></div>
+      <div class="strip">
+        <button id="deg" class="angle" type="button" aria-pressed="true">DEG</button>
+        <div id="mem-keys" class="pad mem-keys" aria-label="Memory"></div>
       </div>
 
-      <p class="hint">Type or tap. <kbd>Enter</kbd> calculates, <kbd>Esc</kbd> clears. Missing <code>)</code> at the end is fine.</p>
+      <div id="sci" class="pad sci" aria-label="Scientific functions"></div>
+      <div id="main" class="pad main" aria-label="Numbers and operators"></div>
     </section>
 
-    <aside class="history">
+    <aside class="tape">
       <details open>
-        <summary>History</summary>
+        <summary>Tape</summary>
         <ul id="history"></ul>
-        <button id="clear-history" class="link" type="button">Clear history</button>
+        <button id="clear-history" class="link" type="button">Clear tape</button>
       </details>
+      <p class="hint">Type or tap. <kbd>Enter</kbd> calculates, <kbd>Esc</kbd> clears. A missing <code>)</code> at the end is fine.</p>
     </aside>
   </main>
 
